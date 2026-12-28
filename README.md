@@ -44,6 +44,25 @@ python3 aula-02/rag.py medir
 | Sentido | 7 de 10 |
 | Palavras e, se não achar nada, sentido | 9 de 10 |
 
+## Aula 3: um documento de verdade
+
+O documento agora é o Código de Defesa do Consumidor inteiro, dividido em 118 artigos. A instalação é a mesma da aula 2.
+
+Ver os trechos e rodar a prova nova:
+
+```bash
+python3 aula-03/rag.py trechos
+python3 aula-03/rag.py medir
+```
+
+| Busca | Certo em primeiro lugar |
+| --- | --- |
+| Palavras | 4 de 10 |
+| Sentido | 3 de 10 |
+| Palavras e, se não achar nada, sentido | 4 de 10 |
+
+O texto em `aula-03/cdc.txt` é o da [Lei 8.078/1990 no site do Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm), conferido em 28/12/2026. Para uso oficial, consulte a página.
+
 ## Aviso
 
-A loja e as regras usadas nos exemplos são fictícias.
+A loja e as regras das aulas 1 e 2 são fictícias.

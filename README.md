@@ -63,6 +63,34 @@ python3 aula-03/rag.py medir
 
 O texto em `aula-03/cdc.txt` é o da [Lei 8.078/1990 no site do Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm), conferido em 28/12/2026. Para uso oficial, consulte a página.
 
+## Aula 4: tamanho dos trechos
+
+A mesma lei dividida de três jeitos, com a mesma prova:
+
+```bash
+python3 aula-04/rag.py medir
+```
+
+| Divisão | Trechos | Certo em primeiro lugar | Certo entre os 3 |
+| --- | --- | --- | --- |
+| Artigo inteiro | 118 | 4 de 10 | 5 de 10 |
+| Linha solta | 484 | 3 de 10 | 6 de 10 |
+| Linha com o começo do artigo | 484 | 5 de 10 | 8 de 10 |
+
+## Aula 5: busca híbrida
+
+Palavras e sentido na mesma lista, somando as posições de cada busca (Reciprocal Rank Fusion):
+
+```bash
+python3 aula-05/rag.py medir
+```
+
+| Busca | Primeiro lugar | Entre os 3 | Entre os 10 |
+| --- | --- | --- | --- |
+| Palavras | 5 de 10 | 8 de 10 | 8 de 10 |
+| Sentido | 3 de 10 | 4 de 10 | 6 de 10 |
+| Híbrida | 4 de 10 | 7 de 10 | 9 de 10 |
+
 ## Aviso
 
 A loja e as regras das aulas 1 e 2 são fictícias.

@@ -91,6 +91,55 @@ python3 aula-05/rag.py medir
 | Sentido | 3 de 10 | 4 de 10 | 6 de 10 |
 | Híbrida | 4 de 10 | 7 de 10 | 9 de 10 |
 
+## Aula 6: reranking
+
+A partir daqui a prova usa o modelo, com o Ollama aberto. Ele dá uma nota de 0 a 10 para cada um dos dez finalistas da busca híbrida:
+
+```bash
+python3 aula-06/rag.py medir
+```
+
+| Ordem | Primeiro lugar | Entre os 3 |
+| --- | --- | --- |
+| Híbrida | 4 de 10 | 7 de 10 |
+| Com reranking | 7 de 10 | 8 de 10 |
+
+O custo é o tempo: quase 8 segundos por pergunta em um notebook.
+
+## Aula 7: resposta com fonte
+
+O sistema recusa a pergunta quando a melhor nota fica abaixo de 8, e mostra a linha da lei que usou:
+
+```bash
+python3 aula-07/rag.py medir
+```
+
+| Prova | Nota |
+| --- | --- |
+| Citou o artigo certo | 8 de 10 |
+| Recusou as perguntas de fora | 5 de 5 |
+
+## Aula 8: projeto final com chat
+
+```bash
+pip install wordllama "tokenizers<0.23" fastapi uvicorn
+cd aula-08
+uvicorn api:app
+```
+
+Abra http://127.0.0.1:8000 no navegador. Para rodar as duas provas:
+
+```bash
+python3 rag.py medir
+```
+
+| Prova | Citou o artigo certo | Recusou as de fora |
+| --- | --- | --- |
+| Conhecida | 8 de 10 | 5 de 5 |
+| Final, com perguntas novas | 5 de 10 | 5 de 5 |
+
+É um projeto de estudo e não substitui orientação jurídica.
+
 ## Aviso
 
 A loja e as regras das aulas 1 e 2 são fictícias.

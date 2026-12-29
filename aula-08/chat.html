@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergunte ao CDC</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 18px/1.5 system-ui, sans-serif; background: #fbf5e9; color: #15292d }
+  header { background: #12343b; color: #fbf5e9; padding: 16px 24px }
+  h1 { margin: 0; font-size: 22px }
+  header p { margin: 0; color: #7cc6b0; font-size: 15px }
+  main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 14px }
+  .fala { max-width: 85%; padding: 12px 18px; border-radius: 18px; overflow-wrap: anywhere }
+  .eu { align-self: flex-end; background: #12343b; color: #fbf5e9 }
+  .robo { align-self: flex-start; background: #fff; border: 1px solid #e3d8c0 }
+  blockquote { margin: 10px 0 0; padding: 8px 14px; border-left: 4px solid #f4b942; background: #fff7df; font-size: 15px }
+  form { position: sticky; bottom: 0; display: flex; gap: 10px; width: 100%; max-width: 760px; margin: 0 auto; padding: 16px 24px; background: #fbf5e9 }
+  input { flex: 1; min-width: 0; font: inherit; padding: 12px 16px; border: 2px solid #12343b; border-radius: 14px; background: #fff }
+  button { font: inherit; font-weight: 700; padding: 12px 22px; border: 0; border-radius: 14px; background: #f4b942; color: #15292d; cursor: pointer }
+  button:disabled { opacity: .5 }
+</style>
+<header>
+  <h1>Pergunte ao CDC</h1>
+  <p>Respostas com a linha da lei. Não substitui orientação jurídica.</p>
+</header>
+<main id="conversa" aria-live="polite"></main>
+<form id="form">
+  <input id="texto" aria-label="Sua pergunta" placeholder="Escreva a sua pergunta" minlength="3" maxlength="500" required autofocus>
+  <button>Perguntar</button>
+</form>
+<script>
+const conversa = document.getElementById('conversa'), form = document.getElementById('form'), campo = document.getElementById('texto');
+
+// textContent, e nunca innerHTML: o que o modelo escreve entra na página só como texto
+function falar(classe, texto) {
+  const div = document.createElement('div');
+  div.className = 'fala ' + classe;
+  div.textContent = texto;
+  conversa.append(div);
+  div.scrollIntoView({ behavior: 'smooth' });
+  return div;
+}
+
+form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const texto = campo.value.trim(), botao = form.querySelector('button');
+  if (texto.length < 3) return;
+  falar('eu', texto);
+  campo.value = '';
+  botao.disabled = true;
+  const bolha = falar('robo', 'Procurando na lei...');
+  try {
+    const r = await fetch('/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto }) });
+    const dados = await r.json();
+    if (!r.ok) throw new Error(typeof dados.detail === 'string' ? dados.detail : 'Não deu certo. Tente de novo.');
+    bolha.textContent = dados.resposta;
+    if (dados.artigo) {
+      const fonte = document.createElement('blockquote');
+      fonte.textContent = `${dados.artigo}: “${dados.citacao}”`;
+      bolha.append(fonte);
+    }
+  } catch (erro) {
+    bolha.textContent = erro.message;
+  }
+  botao.disabled = false;
+  campo.focus();
+});
+</script>
+</html>
